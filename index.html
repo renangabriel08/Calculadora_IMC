@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="header-icon">📊</div>
+        <div class="header-text">
+            <h1>Calculadora de IMC</h1>
+            <p class="page-subtitle">Índice de Massa Corporal · Padrão OMS</p>
+        </div>
+        <span class="header-badge">Métrico &amp; Imperial</span>
+    </header>
+
+    <div class="main-container">
+        <div class="container">
+            <div class="card">
+
+                <!-- Toggle Métrico / Imperial -->
+                <div class="toggle-group">
+                    <button class="toggle-btn active" id="btnMetrico" onclick="setUnidade('metrico')">Métrico &nbsp;(kg / m)</button>
+                    <button class="toggle-btn" id="btnImperial" onclick="setUnidade('imperial')">Imperial &nbsp;(lb / ft)</button>
+                </div>
+
+                <!-- Inputs lado a lado -->
+                <div class="inputs-row">
+                    <div class="input-group">
+                        <label for="peso">PESO</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="peso" placeholder="70" step="0.1" min="0">
+                            <span class="input-unit" id="unidadePeso">kg</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="altura">ALTURA</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="altura" placeholder="1.75" step="0.01" min="0">
+                            <span class="input-unit" id="unidadeAltura">m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel resultado IMC -->
+                <div class="result-panel empty" id="resultado">
+                    <div class="result-placeholder">Insira peso e altura para calcular</div>
+                </div>
+
+                <!-- Texto descritivo -->
+                <div class="result-descricao" id="resultDescricao"></div>
+
+                <!-- Escala IMC -->
+                <div class="escala-container" id="escalaContainer" style="display:none">
+                    <div class="escala-labels-top">
+                        <span>ESCALA DE IMC</span>
+                        <span id="escalaImcValor">IMC —</span>
+                    </div>
+                    <div class="escala-bar-wrapper">
+                        <div class="escala-bar">
+                            <div class="escala-indicator" id="escalaIndicator"></div>
+                        </div>
+                    </div>
+                    <div class="escala-labels-bottom">
+                        <span>≤ 18,5</span>
+                        <span>25</span>
+                        <span>30</span>
+                        <span>35</span>
+                        <span>40+</span>
+                    </div>
+                </div>
+
+                <!-- Grid de info boxes -->
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span class="info-label">PESO IDEAL</span>
+                        <span class="info-value" id="pesoIdeal">—</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">FAIXA SAUDÁVEL</span>
+                        <span class="info-value" id="faixaSaudavel">—</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">DIFERENÇA P/ IDEAL</span>
+                        <span class="info-value" id="massa">—</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">CLASSIFICAÇÃO OMS</span>
+                        <span class="info-value info-value--text" id="classOms">—</span>
+                    </div>
+                </div>
+
+                <!-- Botões -->
+                <div class="buttons-group">
+                    <button class="btn-calcular" id="btnCalcular" onclick="calcularIMC()">Calcular IMC</button>
+                    <button class="btn-recalcular" onclick="limparDados()" id="btnLimpar" style="display:none">↺ &nbsp;Recalcular</button>
+                </div>
+
+            </div>
+
+            <div class="tabela-imc">
+                <h3>Tabela de Referência</h3>
+                <table>
+                    <tr><td>Abaixo do peso</td><td>&lt; 18,5</td></tr>
+                    <tr><td>Peso normal</td><td>18,5 - 24,9</td></tr>
+                    <tr><td>Sobrepeso</td><td>25,0 - 29,9</td></tr>
+                    <tr><td>Obesidade Grau I</td><td>30,0 - 34,9</td></tr>
+                    <tr><td>Obesidade Grau II</td><td>35,0 - 39,9</td></tr>
+                    <tr><td>Obesidade Grau III</td><td>≥ 40,0</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="historico-section">
+                <h2>
+                    📋 Histórico
+                    <button class="btn-limpar-historico" onclick="limparHistorico()">Limpar Tudo</button>
+                </h2>
+                <div class="historico-list scrollbar" id="historicoList">
+                    <div class="historico-vazio">Nenhum cálculo realizado</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
